@@ -1,0 +1,206 @@
+﻿@model RadianceHub.Models.Product
+
+@{
+    ViewData["Title"] = "Create Product";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium Product Creation Page -->
+<style>
+    .form-wrapper {
+        max-width: 680px;
+        margin: 3.5rem auto;
+    }
+
+    .form-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 3.5rem 3rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.02);
+    }
+
+    .form-header-span {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .form-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Custom Modern Integrated Inputs */
+    .input-group-custom {
+        display: flex;
+        align-items: center;
+        background-color: #FAF8F5;
+        border: 1px solid rgba(44, 62, 53, 0.08);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .input-group-custom:focus-within {
+            background-color: #ffffff;
+            border-color: #2C3E35;
+            box-shadow: 0 0 0 4px rgba(44, 62, 53, 0.05);
+        }
+
+    .input-icon {
+        padding-left: 1.2rem;
+        color: #7E8581;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .custom-form-control {
+        background: transparent !important;
+        border: none !important;
+        padding: 0.85rem 1.2rem 0.85rem 0.75rem !important;
+        font-size: 0.95rem;
+        color: #333333;
+        width: 100%;
+    }
+
+        .custom-form-control:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+    textarea.custom-form-control {
+        padding-top: 0.85rem !important;
+        resize: none;
+    }
+
+    .custom-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4A504D;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    /* Refined error summary and message textures */
+    .soft-error-text {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 0.3rem;
+        display: block;
+        color: #C48A7B; /* Muted terracotta rose warning tint */
+    }
+
+    .validation-summary-errors ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin-bottom: 0;
+        font-size: 0.85rem;
+    }
+
+    .btn-outline-cancel {
+        border: 1px solid rgba(44, 62, 53, 0.2) !important;
+        color: #5A605C !important;
+        background-color: transparent !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        padding: 0.65rem 1.8rem;
+        border-radius: 50px !important;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-cancel:hover {
+            background-color: #FAF8F5 !important;
+            color: #1E2824 !important;
+            border-color: rgba(44, 62, 53, 0.4) !important;
+        }
+</style>
+
+<div class="container form-wrapper">
+    <div class="form-card">
+
+        <!-- Header Messaging -->
+        <div class="text-center mb-5">
+            <span class="form-header-span d-block mb-1">Apothecary Inventory</span>
+            <h1 class="form-main-title">Create New Product</h1>
+            <p class="text-muted small">Introduce a new premium formula, active serum, or protective cream to the catalog.</p>
+        </div>
+
+        <form asp-action="Create" method="post">
+
+            <div class="row g-4">
+                <!-- Product Name Field -->
+                <div class="col-12">
+                    <label class="custom-label">Product Name</label>
+                    <div class="input-group-custom">
+                        <span class="input-icon"><i class="bi bi-tag"></i></span>
+                        <input asp-for="Name" class="custom-form-control" placeholder="e.g., CICA Barrier Repair Hydrator" />
+                    </div>
+                    <span asp-validation-for="Name" class="soft-error-text"></span>
+                </div>
+
+                <!-- Price Field -->
+                <div class="col-md-6">
+                    <label class="custom-label">Retail Price</label>
+                    <div class="input-group-custom">
+                        <span class="input-icon"><i class="bi bi-currency-rupee"></i></span>
+                        <input asp-for="Price" class="custom-form-control" placeholder="0.00" />
+                    </div>
+                    <span asp-validation-for="Price" class="soft-error-text"></span>
+                </div>
+
+                <!-- Category Field -->
+                <div class="col-md-6">
+                    <label class="custom-label">Category</label>
+                    <div class="input-group-custom">
+                        <span class="input-icon"><i class="bi bi-grid"></i></span>
+                        <input asp-for="Category" class="custom-form-control" placeholder="e.g., Serums, Creams, Sunscreens" />
+                    </div>
+                    <span asp-validation-for="Category" class="soft-error-text"></span>
+                </div>
+
+                <!-- Description Field -->
+                <div class="col-12">
+                    <label class="custom-label">Formula Description</label>
+                    <div class="input-group-custom align-items-start">
+                        <span class="input-icon pt-2.5"><i class="bi bi-chat-left-text"></i></span>
+                        <textarea asp-for="Description" rows="4" class="custom-form-control" placeholder="Detail the active botanical ingredients, skin benefits, and usage instructions..."></textarea>
+                    </div>
+                    <span asp-validation-for="Description" class="soft-error-text"></span>
+                </div>
+
+                <!-- Action Button Controls -->
+                <div class="col-12 pt-2">
+                    <div class="d-flex gap-3 justify-content-end flex-wrap-reverse">
+                        <a href="/Products/Index" class="btn btn-outline-cancel px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary px-5">
+                            Publish Formula <i class="bi bi-plus-lg ms-1 small"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Server-Side Validation Panel Box -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-sm p-2 text-center mt-4 border-0" style="background-color: #FAF0EC; color: #C48A7B; border-radius: 12px;">
+                    @Html.ValidationSummary(true)
+                </div>
+            }
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

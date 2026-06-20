@@ -1,0 +1,314 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Homepage -->
+<style>
+    /* Hero Banner Split Style */
+    .hero-container {
+        background-color: #f6efe6; /* Sand Warm Tint */
+        border-radius: 24px;
+        overflow: hidden;
+        margin-top: 2rem;
+        border: 1px solid rgba(44, 62, 53, 0.05);
+    }
+
+    .hero-content {
+        padding: 4.5rem 3.5rem;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        color: #1E2824;
+        line-height: 1.15;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #5A605C;
+        margin-top: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-image-wrapper {
+        min-height: 480px;
+        background-image: url('http://googleusercontent.com/image_collection/image_retrieval/6100361346639932866_0');
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Core Brand Values Bar */
+    .values-bar {
+        background-color: #ffffff;
+        border-radius: 16px;
+        border: 1px solid rgba(44, 62, 53, 0.05);
+        padding: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .value-item i {
+        font-size: 1.8rem;
+        color: #2C3E35;
+    }
+
+    .value-item h6 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1E2824;
+        margin-top: 0.5rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .value-item p {
+        font-size: 0.8rem;
+        color: #7E8581;
+        margin-bottom: 0;
+    }
+
+    /* Category Showcase Cards */
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.25rem;
+        color: #1E2824;
+        font-weight: 700;
+    }
+
+    .category-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #ffffff;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(44, 62, 53, 0.02);
+    }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(44, 62, 53, 0.08);
+        }
+
+    .category-img-container {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+    }
+
+    .category-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .category-card:hover .category-img {
+        transform: scale(1.05);
+    }
+
+    .category-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        color: #2C3E35;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 0.4rem 0.9rem;
+        border-radius: 50px;
+    }
+
+    /* Ingredient Spotlight Row */
+    .spotlight-section {
+        background-color: #E6EAE7;
+        border-radius: 24px;
+        padding: 3.5rem;
+        margin-top: 4.5rem;
+        border: 1px solid rgba(44, 62, 53, 0.03);
+    }
+
+    /* Newsletter Box */
+    .newsletter-card {
+        background: linear-gradient(135deg, #2C3E35 0%, #1E2824 100%);
+        border-radius: 24px;
+        padding: 4rem 3rem;
+        color: #ffffff;
+        margin-top: 4.5rem;
+        box-shadow: 0 10px 30px rgba(44, 62, 53, 0.12);
+    }
+
+        .newsletter-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+        }
+
+    .newsletter-input {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        border-radius: 50px !important;
+        padding: 0.75rem 1.5rem !important;
+    }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .newsletter-input:focus {
+            background-color: rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05) !important;
+        }
+
+    .newsletter-btn {
+        background-color: #ffffff !important;
+        color: #1E2824 !important;
+        border-radius: 50px !important;
+        font-weight: 600;
+        padding: 0.75rem 2rem !important;
+        transition: all 0.3s ease;
+    }
+
+        .newsletter-btn:hover {
+            background-color: #FAF6F0 !important;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container pb-3">
+
+    <!-- HERO SECTION -->
+    <div class="row align-items-center hero-container g-0 shadow-sm">
+        <div class="col-lg-6">
+            <div class="hero-content">
+                <span class="text-uppercase fw-semibold tracking-wider text-muted small d-block mb-3">Est. 2026 &mdash; Pure Botanical Skincare</span>
+                <h1 class="hero-title">Nature’s Glow, Refined by Science</h1>
+                <p class="hero-subtitle">
+                    Discover organic, bio-active formulations thoughtfully designed to revive, calm, and maintain your skin's natural moisture barrier.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-primary btn-lg px-4" href="/Products/Index">
+                        Explore Collection <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a class="btn btn-outline-secondary btn-lg px-4" style="border-radius: 50px;" href="/Home/About">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block hero-image-wrapper">
+            <!-- Background Image Rendered via CSS -->
+        </div>
+    </div>
+
+    <!-- CORE VALUES BAR -->
+    <div class="values-bar shadow-sm">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 value-item">
+                <i class="bi bi-tree"></i>
+                <h6>100% Organic</h6>
+                <p>Locally-sourced active herbs</p>
+            </div>
+            <div class="col-md-3 value-item">
+                <i class="bi bi-heart"></i>
+                <h6>Cruelty Free</h6>
+                <p>Never tested on animals</p>
+            </div>
+            <div class="col-md-3 value-item">
+                <i class="bi bi-shield-check"></i>
+                <h6>Hypoallergenic</h6>
+                <p>Clinically-tested formulas</p>
+            </div>
+            <div class="col-md-3 value-item">
+                <i class="bi bi-flower1"></i>
+                <h6>Dermatologist Formulated</h6>
+                <p>Scientifically balanced care</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURED CATEGORIES SECTION -->
+    <div class="mt-5 pt-3">
+        <div class="text-center mb-5">
+            <span class="text-uppercase tracking-wider fw-semibold text-muted small">Daily Rituals</span>
+            <h2 class="section-title mt-2">Curated Skincare Rituals</h2>
+            <p class="text-muted mx-auto col-md-6">Start with our simplified routine steps targeted specifically for dry, oil-prone, and sensitive skin barriers.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Cleanser Card -->
+            <div class="col-md-4">
+                <div class="card category-card h-100">
+                    <div class="category-img-container">
+                        <span class="category-badge">Step 01</span>
+                        <img src="~/images/cleanser-step1.jpg" class="category-img" alt="Refreshing Cleanser Bottle">
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="card-title fw-bold" style="font-family: 'Playfair Display', serif;">Purifying Cleansers</h4>
+                        <p class="card-text text-muted small mb-4">Melt away daily dirt and pollution without stripping necessary skin oils.</p>
+                        <a href="/Products/Index" class="text-decoration-none text-success fw-semibold small">Explore Cleansers <i class="bi bi-chevron-right small"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Serum Card -->
+            <div class="col-md-4">
+                <div class="card category-card h-100">
+                    <div class="category-img-container">
+                        <span class="category-badge">Step 02</span>
+                        <img src="~/images/serum-step2.jpg" class="category-img" alt="Concentrated Repair Serum">
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="card-title fw-bold" style="font-family: 'Playfair Display', serif;">Active Serums</h4>
+                        <p class="card-text text-muted small mb-4">Highly potent micro-nutrients formulated to penetrate deeper skin layers directly.</p>
+                        <a href="/Products/Index" class="text-decoration-none text-success fw-semibold small">Explore Serums <i class="bi bi-chevron-right small"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INGREDIENT SPOTLIGHT ROW -->
+    <div class="row align-items-center spotlight-section g-lg-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h3 class="display-6 fw-bold mb-3" style="font-family: 'Playfair Display', serif; color: #1E2824;">The Power of Green Tea & CICA</h3>
+            <p class="text-muted leading-relaxed mb-4">
+                Our flagship hydrating complex relies on hand-picked Green Tea leaf extracts from Nashik orchards blended with raw Centella Asiatica (CICA). This powerful dynamic duo instantly cools irritated skin tissues while strengthening weak cellular walls.
+            </p>
+            <ul class="list-unstyled mb-4">
+                <li class="mb-2"><i class="bi bi-patch-check-fill text-success me-2"></i> Low-temperature double extracted formula</li>
+                <li class="mb-2"><i class="bi bi-patch-check-fill text-success me-2"></i> Deeply reduces surface inflammation</li>
+                <li class="mb-2"><i class="bi bi-patch-check-fill text-success me-2"></i> Boosts instant skin hydration index by 154%</li>
+            </ul>
+            <a href="/Home/About" class="btn btn-primary px-4">Read Botanical Studies</a>
+        </div>
+        <div class="col-lg-6">
+            <div class="rounded-4 overflow-hidden shadow-sm" style="height: 380px;">
+                <img src="~/images/green-tea-cica..jpeg" style="width:100%; height:100%; object-fit: cover;" alt="Botanical Ingredients Showcase">
+            </div>
+        </div>
+    </div>
+
+    <!-- NEWSLETTER JOIN SECTION -->
+    <div class="newsletter-card text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <span class="text-uppercase tracking-wider fw-semibold text-white-50 small d-block mb-2">The Radiance Club</span>
+                <h3 class="mb-3">Unlock 15% Off Your First Ritual</h3>
+                <p class="text-white-50 mb-4 px-md-4">Join our exclusive circle. Receive priority restock updates, science-backed skin lessons, and curated discounts sent right to your inbox.</p>
+
+                <form class="row g-2 justify-content-center mt-3">
+                    <div class="col-md-8">
+                        <input type="email" class="form-control newsletter-input" placeholder="Your beautiful email address" required>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn newsletter-btn w-100">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>

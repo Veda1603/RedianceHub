@@ -1,0 +1,218 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Contact Page -->
+<style>
+    .contact-title-span {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .contact-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.2rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Contact Info Card Panel */
+    .contact-info-panel {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(44, 62, 53, 0.02);
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+    }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .info-icon-box {
+        width: 46px;
+        height: 46px;
+        background-color: #E6EAE7;
+        color: #2C3E35;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-right: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #7E8581;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+        font-size: 1.05rem;
+        color: #1E2824;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    /* Premium Contact Form Styling */
+    .contact-form-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.03);
+    }
+
+    .form-group-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: #1E2824;
+        font-weight: 600;
+    }
+
+    .custom-input {
+        background-color: #FAF8F5 !important;
+        border: 1px solid rgba(44, 62, 53, 0.08) !important;
+        border-radius: 10px !important;
+        padding: 0.75rem 1rem !important;
+        color: #333333 !important;
+        font-size: 0.95rem;
+        transition: all 0.3s ease !important;
+    }
+
+        .custom-input:focus {
+            background-color: #ffffff !important;
+            border-color: #2C3E35 !important;
+            box-shadow: 0 0 0 4px rgba(44, 62, 53, 0.05) !important;
+        }
+
+    .custom-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4A504D;
+        margin-bottom: 0.4rem;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="row g-5 align-items-stretch">
+
+        <!-- LEFT COLUMN: CONTEXT & QUICK TOUCHPOINTS -->
+        <div class="col-lg-5 d-flex flex-column justify-content-between">
+            <div>
+                <span class="contact-title-span d-block mb-2">Connect with us</span>
+                <h1 class="contact-main-title">We’d Love to Hear From You</h1>
+                <p class="text-muted leading-relaxed mb-5">
+                    Have questions about our botanical formulations, order tracking, or finding the perfect ritual for your skin profile? Our dedicated skincare experts are ready to assist.
+                </p>
+            </div>
+
+            <!-- Interactive Info Dashboard Panel -->
+            <div class="contact-info-panel">
+                <!-- EMAIL -->
+                <div class="info-item">
+                    <div class="info-icon-box">
+                        <i class="bi bi-envelope-open"></i>
+                    </div>
+                    <div>
+                        <div class="info-label">Write to us</div>
+                        <p class="info-value">support@radiancehub.com</p>
+                    </div>
+                </div>
+
+                <!-- PHONE -->
+                <div class="info-item">
+                    <div class="info-icon-box">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <div>
+                        <div class="info-label">Call support</div>
+                        <p class="info-value">+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="info-item">
+                    <div class="info-icon-box">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <div class="info-label">Headquarters</div>
+                        <p class="info-value">Kalyan, Maharashtra</p>
+                    </div>
+                </div>
+
+                <!-- HOURS ACCENT -->
+                <div class="info-item">
+                    <div class="info-icon-box">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div>
+                        <div class="info-label">Response Hours</div>
+                        <p class="info-value text-muted" style="font-size: 0.9rem;">Mon &mdash; Sat: 9:00 AM &mdash; 6:00 PM IST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CLASSY MESSAGE CONTAINER FORM -->
+        <div class="col-lg-7">
+            <div class="contact-form-card">
+                <h3 class="form-group-title mb-2">Send a Message</h3>
+                <p class="text-muted dynamic-small mb-4">Fill out the brief outline below, and we'll reply within 24 business hours.</p>
+
+                <form method="post" action="#">
+                    <div class="row g-3">
+                        <!-- Full Name Input -->
+                        <div class="col-md-6">
+                            <label class="custom-label">Your Name</label>
+                            <input type="text" class="form-control custom-input" placeholder="e.g., Aarav Sharma" required />
+                        </div>
+
+                        <!-- Email Address Input -->
+                        <div class="col-md-6">
+                            <label class="custom-label">Email Address</label>
+                            <input type="email" class="form-control custom-input" placeholder="name@example.com" required />
+                        </div>
+
+                        <!-- Subject Line Input -->
+                        <div class="col-12">
+                            <label class="custom-label">Subject</label>
+                            <input type="text" class="form-control custom-input" placeholder="How can our skin experts help?" required />
+                        </div>
+
+                        <!-- Main Message Body Area -->
+                        <div class="col-12">
+                            <label class="custom-label">Your Message</label>
+                            <textarea class="form-control custom-input" rows="5" placeholder="Write your detailed inquiry here..." required></textarea>
+                        </div>
+
+                        <!-- Submit Button Trigger -->
+                        <div class="col-12 pt-2">
+                            <button type="submit" class="btn btn-primary w-100 py-3">
+                                Send Message <i class="bi bi-send ms-2 small"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

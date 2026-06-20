@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - RadianceHub</title>
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons for Social Media -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+
+    <style>
+            /* High-End Skincare Aesthetic Design System */
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background-color: #FAF6F0 !important; /* Soft, luxurious linen/alabaster white */
+                color: #2D312E;
+                letter-spacing: -0.1px;
+            }
+
+            h1, h2, h3, h4, h5, h6, .navbar-brand {
+                font-family: 'Playfair Display', serif;
+                letter-spacing: 0.3px;
+            }
+
+            /* Glassmorphism Luxury Navbar */
+            .custom-navbar {
+                background-color: rgba(255, 255, 255, 0.85) !important;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(44, 62, 53, 0.06);
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+
+                .custom-navbar .navbar-brand {
+                    color: #2C3E35 !important; /* Premium Deep Sage */
+                    font-size: 1.6rem;
+                    font-weight: 700;
+                }
+
+                .custom-navbar .nav-link {
+                    color: #4A504D !important;
+                    font-weight: 500;
+                    font-size: 0.95rem;
+                    padding-left: 1rem !important;
+                    padding-right: 1rem !important;
+                    position: relative;
+                    transition: color 0.3s ease;
+                }
+
+                    /* Minimalist underline hover effect */
+                    .custom-navbar .nav-link::after {
+                        content: '';
+                        position: absolute;
+                        width: 0;
+                        height: 1.5px;
+                        bottom: 0;
+                        left: 1rem;
+                        background-color: #2C3E35;
+                        transition: width 0.3s ease;
+                    }
+
+                    .custom-navbar .nav-link:hover::after {
+                        width: calc(100% - 2rem);
+                    }
+
+                    .custom-navbar .nav-link:hover {
+                        color: #2C3E35 !important;
+                    }
+
+            /* Auth Buttons */
+            .btn-register {
+                border: 1px solid #2C3E35 !important;
+                color: #2C3E35 !important;
+                border-radius: 50px !important; /* Elegant pill shape */
+                padding: 0.4rem 1.2rem !important;
+                font-size: 0.9rem;
+                font-weight: 500;
+                transition: all 0.3s ease !important;
+            }
+
+                .btn-register:hover {
+                    background-color: #2C3E35 !important;
+                    color: #ffffff !important;
+                }
+
+            /* Sophisticated Earthy Footer */
+            .custom-footer {
+                background-color: #1E2824 !important; /* Deeper, richer organic tone */
+                color: #E3ECE7 !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+                .custom-footer h5 {
+                    color: #FFFFFF;
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    margin-bottom: 1.5rem;
+                    position: relative;
+                }
+
+                .custom-footer p, .custom-footer li {
+                    font-size: 0.9rem;
+                    color: #B2C0B8;
+                    line-height: 1.6;
+                }
+
+                .custom-footer a.footer-link {
+                    color: #B2C0B8;
+                    text-decoration: none;
+                    transition: all 0.25s ease;
+                    display: inline-block;
+                }
+
+                    .custom-footer a.footer-link:hover {
+                        color: #FFFFFF;
+                        transform: translateX(4px);
+                    }
+
+            /* Aesthetic Social Media Icon Buttons */
+            .social-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                background-color: rgba(255, 255, 255, 0.05);
+                color: #B2C0B8;
+                border-radius: 50%;
+                font-size: 1.1rem;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                text-decoration: none;
+            }
+
+                .social-icon:hover {
+                    background-color: #FFFFFF;
+                    color: #1E2824;
+                    transform: translateY(-4px);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                }
+
+            /* Syncing primary site buttons dynamically */
+            .btn-primary {
+                background-color: #2C3E35 !important;
+                border-color: #2C3E35 !important;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 500;
+                padding: 0.65rem 1.8rem;
+                border-radius: 50px !important;
+                letter-spacing: 0.3px;
+                transition: all 0.3s ease;
+            }
+
+                .btn-primary:hover {
+                    background-color: #16201B !important;
+                    box-shadow: 0 8px 20px rgba(44, 62, 53, 0.15);
+                    transform: translateY(-1px);
+                }
+    </style>
+</head>
+<body style="min-height:100vh; display:flex; flex-direction:column;">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="/Home/Index">
+                RadianceHub
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Options Links -->
+                <ul class="navbar-nav mx-auto">
+                    <!-- Centered links for a beautifully balanced retail look -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Products/Index">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/About">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Contact">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Right-aligned Authentication -->
+                <ul class="navbar-nav ms-auto align-items-center">
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-danger fw-medium" href="/Account/Logout">Logout</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item me-2">
+                            <a class="nav-link" href="/Account/Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn-register mt-2 mt-lg-0" href="/Account/Register">Register</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main style="flex:1;">
+        <div class="container mt-5 mb-5">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="custom-footer mt-auto pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- ABOUT SECTION -->
+                <div class="col-md-3">
+                    <h5 class="fw-bold">RadianceHub</h5>
+                    <p>Curating exceptional skincare formulas crafted for glowing, radiant, and healthy skin essentials.</p>
+                </div>
+
+                <!-- QUICK LINKS SECTION -->
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a class="footer-link" href="/Home/Index">Home</a></li>
+                        <li class="mb-2"><a class="footer-link" href="/Products/Index">Products</a></li>
+                        <li class="mb-2"><a class="footer-link" href="/Home/About">About</a></li>
+                        <li class="mb-2"><a class="footer-link" href="/Home/Contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT SECTION -->
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <p class="mb-2"><i class="bi bi-envelope me-2"></i>support@radiancehub.com</p>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>+91 98765 43210</p>
+                    <p><i class="bi bi-geo-alt me-2"></i>Nashik, Maharashtra</p>
+                </div>
+
+                <!-- NEW SOCIAL ICONS SECTION -->
+                <div class="col-md-3">
+                    <h5>Follow Our Journey</h5>
+                    <p class="small mb-3">Join our community for daily skincare rituals and tips.</p>
+                    <div class="d-flex gap-2">
+                        <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.08);" class="my-4" />
+
+            <div class="text-center">
+                <p class="mb-0" style="color: #8A9890; font-size: 0.85rem;">&copy; 2026 RadianceHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

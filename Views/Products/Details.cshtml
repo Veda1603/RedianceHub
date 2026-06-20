@@ -1,0 +1,164 @@
+﻿@model RadianceHub.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium Product Details Showcase -->
+<style>
+    .details-wrapper {
+        max-width: 680px;
+        margin: 4rem auto;
+    }
+
+    .details-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 4rem 3.5rem;
+        box-shadow: 0 12px 40px rgba(44, 62, 53, 0.02);
+    }
+
+    .details-eyebrow {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+    }
+
+    .details-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: #1E2824;
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
+    }
+
+    /* Elegant minimal tag for product category */
+    .category-badge {
+        display: inline-block;
+        background-color: #FAF8F5;
+        color: #5A605C;
+        border: 1px solid rgba(44, 62, 53, 0.08);
+        padding: 0.4rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        margin-bottom: 2rem;
+    }
+
+    /* Premium focal presentation for product pricing */
+    .price-showcase {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #2C3E35; /* Signature deep sage */
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+        .price-showcase i {
+            font-size: 1.4rem;
+            margin-right: 2px;
+        }
+
+    .details-divider {
+        border: 0;
+        height: 1px;
+        background: linear-gradient(to right, rgba(44, 62, 53, 0.1), rgba(44, 62, 53, 0.02));
+        margin: 2rem 0;
+    }
+
+    .description-heading {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #1E2824;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+    }
+
+    .description-body {
+        font-size: 1.05rem;
+        color: #5A605C;
+        line-height: 1.7;
+        margin-bottom: 3rem;
+    }
+
+    /* Navigation Action Buttons */
+    .btn-outline-brand {
+        border: 1px solid #2C3E35 !important;
+        color: #2C3E35 !important;
+        background-color: transparent !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        padding: 0.65rem 2rem;
+        border-radius: 50px !important;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-outline-brand:hover {
+            background-color: rgba(44, 62, 53, 0.04) !important;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container details-wrapper">
+    <div class="details-card">
+
+        <!-- Subtle Collection Label -->
+        <span class="details-eyebrow d-block">Formula Profile</span>
+
+        <!-- Large Editorial Product Title -->
+        <h1 class="details-title">@Model.Name</h1>
+
+        <!-- Category Pill Classification -->
+        <span class="category-badge">
+            <i class="bi bi-grid-1x2 me-1.5 small"></i> @Model.Category
+        </span>
+
+        <!-- Luxury Styled Retail Pricing -->
+        <div class="price-showcase">
+            <i class="bi bi-currency-rupee"></i><span>@Model.Price</span>
+        </div>
+
+        <hr class="details-divider" />
+
+        <!-- Rich Text Block Content Area -->
+        <div class="product-story-section">
+            <h5 class="description-heading">The Ritual & Benefits</h5>
+            <p class="description-body">
+                @if (string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <em class="text-muted">No description has been curated for this specific formula yet.</em>
+                }
+                else
+                {
+                    @Model.Description
+                }
+            </p>
+        </div>
+
+        <hr class="details-divider" />
+
+        <!-- Navigation Action Options -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a href="/Products/Index" class="btn btn-outline-brand">
+                <i class="bi bi-arrow-left me-2 small"></i> Back to Catalog
+            </a>
+
+            <!-- Contextual shortcut allowing admins to pivot directly to editing updates -->
+            <a href="/Products/Edit/@Model.Id" class="btn btn-primary px-4">
+                Edit Details <i class="bi bi-pencil-square ms-1.5 small"></i>
+            </a>
+        </div>
+
+    </div>
+</div>

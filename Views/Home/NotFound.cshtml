@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Page Not Found";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium 404 Page -->
+<style>
+    .notfound-wrapper {
+        max-width: 580px;
+        margin: 4rem auto;
+    }
+
+    .notfound-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 4.5rem 3rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.02);
+    }
+
+    /* Soft, premium sage green accent ring instead of standard text-warning */
+    .notfound-icon-container {
+        width: 72px;
+        height: 72px;
+        background-color: #E6EAE7; /* Elegant soft sage green tint */
+        color: #2C3E35; /* Signature deep sage brand color */
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .notfound-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 1rem;
+    }
+
+    .notfound-desc-text {
+        font-size: 1.05rem;
+        color: #5A605C;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Balanced layout structure for multi-button navigation */
+    .notfound-action-group {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-outline-brand {
+        border: 1px solid #2C3E35 !important;
+        color: #2C3E35 !important;
+        background-color: transparent !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        padding: 0.65rem 1.8rem;
+        border-radius: 50px !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-brand:hover {
+            background-color: rgba(44, 62, 53, 0.05) !important;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container text-center notfound-wrapper">
+    <div class="notfound-card">
+
+        <!-- Elegant Minimalist Icon Placement -->
+        <div class="notfound-icon-container">
+            <i class="bi bi-compass"></i>
+        </div>
+
+        <!-- Classy Brand Headline -->
+        <h1 class="notfound-main-title">Page Faded Away</h1>
+
+        <p class="notfound-desc-text">
+            The skincare formulation or page you are looking for doesn’t exist or has been carefully moved to a new destination.
+        </p>
+
+        <!-- Balanced Call To Actions to rescue the checkout journey -->
+        <div class="notfound-action-group">
+            <a class="btn btn-primary btn-lg px-4" href="/Home/Index">
+                <i class="bi bi-house-door me-2 small"></i> Return Home
+            </a>
+
+            <a class="btn btn-outline-brand btn-lg px-4" href="/Products/Index">
+                <i class="bi bi-bag me-2 small"></i> Shop Products
+            </a>
+        </div>
+
+    </div>
+</div>

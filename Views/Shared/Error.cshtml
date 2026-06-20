@@ -1,0 +1,21 @@
+﻿@model RadianceHub.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-center mt-5">
+    <h1 class="text-danger">Error Occurred</h1>
+
+    <p>Something went wrong while processing your request.</p>
+
+    @if (Model?.ShowRequestId == true)
+    {
+        <p>
+            <strong>Request ID:</strong> @Model.RequestId
+        </p>
+    }
+
+    <a class="btn btn-primary mt-3" href="/Home/Index">Go to Home</a>
+</div>

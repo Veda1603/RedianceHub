@@ -1,0 +1,191 @@
+﻿@model RadianceHub.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium Login Page -->
+<style>
+    .login-wrapper {
+        max-width: 480px;
+        margin: 4rem auto;
+    }
+
+    .login-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 3.5rem 2.5rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.02);
+    }
+
+    .login-header-span {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .login-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Custom Input Configurations */
+    .input-group-custom {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background-color: #FAF8F5;
+        border: 1px solid rgba(44, 62, 53, 0.08);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .input-group-custom:focus-within {
+            background-color: #ffffff;
+            border-color: #2C3E35;
+            box-shadow: 0 0 0 4px rgba(44, 62, 53, 0.05);
+        }
+
+    .input-icon {
+        padding-left: 1.2rem;
+        color: #7E8581;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .custom-form-control {
+        background: transparent !important;
+        border: none !important;
+        padding: 0.85rem 1.2rem 0.85rem 0.75rem !important;
+        font-size: 0.95rem;
+        color: #333333;
+        width: 100%;
+    }
+
+        .custom-form-control:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+    .custom-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4A504D;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    /* Styled Checkbox / Switch */
+    .custom-checkbox-wrapper {
+        display: flex;
+        align-items: center;
+    }
+
+        .custom-checkbox-wrapper input[type="checkbox"] {
+            accent-color: #2C3E35;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+    .checkbox-label {
+        font-size: 0.9rem;
+        color: #5A605C;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Cleaned up validation summaries */
+    .validation-summary-errors ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin-bottom: 0;
+        font-size: 0.85rem;
+    }
+
+    .soft-error-text {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 0.3rem;
+        display: block;
+        color: #C48A7B; /* Premium terracotta soft red accent */
+    }
+</style>
+
+<div class="container login-wrapper">
+    <div class="login-card">
+
+        <!-- Header Text -->
+        <div class="text-center mb-4">
+            <span class="login-header-span d-block mb-1">Welcome Back</span>
+            <h1 class="login-main-title">Account Login</h1>
+            <p class="text-muted small">Enter your credentials to access your personalized ritual profile.</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+
+            <!-- Username Input Field -->
+            <div class="mb-3">
+                <label class="custom-label">Username or Email</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-person"></i></span>
+                    <input asp-for="Username" class="custom-form-control" placeholder="e.g., alex_radiance" autocomplete="username" />
+                </div>
+                <span asp-validation-for="Username" class="soft-error-text"></span>
+            </div>
+
+            <!-- Password Input Field -->
+            <div class="mb-3">
+                <label class="custom-label">Password</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" type="password" class="custom-form-control" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password" />
+                </div>
+                <span asp-validation-for="Password" class="soft-error-text"></span>
+            </div>
+
+            <!-- Keep Sign In Elements Organized -->
+            <div class="d-flex justify-content-between align-items-center mt-3 mb-4">
+                <div class="custom-checkbox-wrapper">
+                    <input asp-for="RememberMe" id="RememberMeCheck" />
+                    <label for="RememberMeCheck" class="checkbox-label">Remember context</label>
+                </div>
+                <a href="#" class="text-decoration-none small" style="color: #2C3E35; font-weight: 500;">Forgot Password?</a>
+            </div>
+
+            <!-- Submit Button Trigger -->
+            <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">
+                Sign In <i class="bi bi-box-arrow-in-right ms-1 small"></i>
+            </button>
+
+            <!-- Secondary Path Redirect for New Accounts -->
+            <div class="text-center mt-2">
+                <p class="small text-muted mb-0">Don't have an account? <a href="/Account/Register" class="text-decoration-none fw-semibold" style="color: #2C3E35;">Register here</a></p>
+            </div>
+
+            <!-- Validation Error Summary Area -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-sm p-2 text-center mt-3 border-0" style="background-color: #FAF0EC; color: #C48A7B; border-radius: 12px;">
+                    @Html.ValidationSummary(true)
+                </div>
+            }
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

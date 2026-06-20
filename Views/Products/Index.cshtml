@@ -1,0 +1,181 @@
+﻿@model List<RadianceHub.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+
+    var groupedProducts = Model.GroupBy(p => p.Category ?? "Uncategorized").OrderBy(g => g.Key);
+}
+
+<style>
+    body {
+        background-color: #FDFBF7;
+    }
+    /* Warm, elegant background */
+
+    /* Typography & Headers */
+    .catalog-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #1E3A34; /* Deep Forest */
+    }
+
+    .category-section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: #1E3A34;
+        margin: 3.5rem 0 2rem 0;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+        .category-section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #D4C9BF; /* Subtle warm divider */
+        }
+
+    /* Card Styling */
+    .product-card {
+        background: #ffffff;
+        border: 1px solid #EEE6E0;
+        border-radius: 24px;
+        padding: 2rem;
+        transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(184, 134, 11, 0.08); /* Soft gold shadow on hover */
+            border-color: #B8860B;
+        }
+
+    .card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: #1E3A34;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Elegant Accents */
+    .card-price {
+        color: #B8860B;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .badge-skin {
+        background: #F4EBE6;
+        color: #8C6A50;
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    /* Buttons */
+    .btn-primary-custom {
+        background-color: #1E3A34;
+        color: #fff;
+        border-radius: 12px;
+        padding: 0.8rem 1.5rem;
+        transition: 0.3s;
+    }
+
+        .btn-primary-custom:hover {
+            background-color: #2D574E;
+            color: #fff;
+        }
+
+    .btn-action-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #FDFBF7;
+        border: 1px solid #EEE6E0;
+        transition: all 0.3s;
+    }
+
+        .btn-action-icon:hover {
+            background-color: #FFF5EE;
+            border-color: #D4C9BF;
+        }
+</style>
+
+<div class="container" style="margin-top: 4rem; margin-bottom: 5rem;">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+            <span class="text-uppercase fw-bold" style="letter-spacing: 3px; font-size: 0.75rem; color: #B8860B;">Inventory</span>
+            <h1 class="catalog-main-title">Formula Directory</h1>
+        </div>
+        <a class="btn btn-primary-custom" href="/Products/Create">
+            <i class="bi bi-plus-lg me-2"></i> Add New Ritual
+        </a>
+    </div>
+
+    <!-- Grouped Sections -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted">No products found in the catalog.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var group in groupedProducts)
+        {
+            <h2 class="category-section-title">@group.Key</h2>
+
+            <div class="row g-4">
+                @foreach (var item in group)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="product-card">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="fw-mono" style="color: #A39B95;">#@item.Id</small>
+                                @if (!string.IsNullOrEmpty(item.SkinType))
+                                {
+                                    <span class="badge-skin">@item.SkinType</span>
+                                }
+                            </div>
+
+                            <h3 class="card-title">@item.Name</h3>
+                            <div class="card-price">₹@item.Price</div>
+
+                            <p class="text-muted small" style="flex-grow: 1; line-height: 1.7;">@item.Description</p>
+
+                            <!-- Actions -->
+                            <div class="d-flex gap-2 mt-4 pt-3 border-top" style="border-color: #F4EBE6 !important;">
+                                <a href="/Products/Details/@item.Id" class="btn btn-outline-dark btn-sm flex-fill rounded-3">View</a>
+
+                                <a href="/Products/Edit/@item.Id" class="btn btn-action-icon" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <a href="/Products/Delete/@item.Id"
+                                   class="btn btn-action-icon text-danger"
+                                   title="Delete"
+                                   onclick="return confirm('Retire this product from your collection?');">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>

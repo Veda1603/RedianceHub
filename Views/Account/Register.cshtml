@@ -1,0 +1,181 @@
+﻿@model RadianceHub.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium Registration Page -->
+<style>
+    .register-wrapper {
+        max-width: 520px;
+        margin: 4rem auto;
+    }
+
+    .register-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 3.5rem 2.5rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.02);
+    }
+
+    .register-header-span {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .register-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Custom Integrated Input Field Groups */
+    .input-group-custom {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background-color: #FAF8F5;
+        border: 1px solid rgba(44, 62, 53, 0.08);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .input-group-custom:focus-within {
+            background-color: #ffffff;
+            border-color: #2C3E35;
+            box-shadow: 0 0 0 4px rgba(44, 62, 53, 0.05);
+        }
+
+    .input-icon {
+        padding-left: 1.2rem;
+        color: #7E8581;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .custom-form-control {
+        background: transparent !important;
+        border: none !important;
+        padding: 0.85rem 1.2rem 0.85rem 0.75rem !important;
+        font-size: 0.95rem;
+        color: #333333;
+        width: 100%;
+    }
+
+        .custom-form-control:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+    .custom-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4A504D;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    /* Refined error summary styling */
+    .soft-error-text {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 0.3rem;
+        display: block;
+        color: #C48A7B; /* Muted terracotta rose tone */
+    }
+
+    .validation-summary-errors ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin-bottom: 0;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="container register-wrapper">
+    <div class="register-card">
+
+        <!-- Header Messaging -->
+        <div class="text-center mb-4">
+            <span class="register-header-span d-block mb-1">Begin Your Journey</span>
+            <h1 class="register-main-title">Create Account</h1>
+            <p class="text-muted small">Join us to curate your personalized daily skincare rituals and unlock membership tiers.</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+
+            <!-- Username Input Group -->
+            <div class="mb-3">
+                <label class="custom-label">Username</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-person"></i></span>
+                    <input asp-for="Username" class="custom-form-control" placeholder="Choose a unique handle" />
+                </div>
+                <span asp-validation-for="Username" class="soft-error-text"></span>
+            </div>
+
+            <!-- Email Address Input Group -->
+            <div class="mb-3">
+                <label class="custom-label">Email Address</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" class="custom-form-control" placeholder="name@example.com" />
+                </div>
+                <span asp-validation-for="Email" class="soft-error-text"></span>
+            </div>
+
+            <!-- Password Input Group -->
+            <div class="mb-3">
+                <label class="custom-label">Password</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" type="password" class="custom-form-control" placeholder="Create a strong password" />
+                </div>
+                <span asp-validation-for="Password" class="soft-error-text"></span>
+            </div>
+
+            <!-- Confirm Password Input Group -->
+            <div class="mb-4">
+                <label class="custom-label">Confirm Password</label>
+                <div class="input-group-custom">
+                    <span class="input-icon"><i class="bi bi-shield-check"></i></span>
+                    <input asp-for="ConfirmPassword" type="password" class="custom-form-control" placeholder="Repeat your password" />
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="soft-error-text"></span>
+            </div>
+
+            <!-- Themed Submit Action Trigger (Replaced raw green btn-success with brand-aligned design) -->
+            <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">
+                Create Account <i class="bi bi-arrow-right-short ms-1"></i>
+            </button>
+
+            <!-- Secondary Alternative Account Route Redirect -->
+            <div class="text-center mt-2">
+                <p class="small text-muted mb-0">Already have an account? <a href="/Account/Login" class="text-decoration-none fw-semibold" style="color: #2C3E35;">Sign in here</a></p>
+            </div>
+
+            <!-- Server-Side Validation Summary Platform Box -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-sm p-2 text-center mt-3 border-0" style="background-color: #FAF0EC; color: #C48A7B; border-radius: 12px;">
+                    @Html.ValidationSummary(true)
+                </div>
+            }
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

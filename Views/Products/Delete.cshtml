@@ -1,0 +1,198 @@
+﻿@model RadianceHub.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!-- Custom Styles for the Premium Product Deletion Page -->
+<style>
+    .delete-wrapper {
+        max-width: 600px;
+        margin: 4rem auto;
+    }
+
+    .delete-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(44, 62, 53, 0.06);
+        border-radius: 24px;
+        padding: 3.5rem 3rem;
+        box-shadow: 0 12px 35px rgba(44, 62, 53, 0.02);
+    }
+
+    .delete-header-span {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #7E8581;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .delete-main-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #1E2824;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Soft, sophisticated warning box instead of standard text-danger alerts */
+    .confirmation-box {
+        background-color: #FAF0EC; /* Soft warm clay/blush background */
+        border: 1px solid rgba(196, 138, 123, 0.15);
+        border-radius: 14px;
+        padding: 1.2rem;
+        color: #C48A7B; /* Premium terracotta soft red accent */
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+        .confirmation-box i {
+            font-size: 1.3rem;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+    /* Product Review Details Panel */
+    .details-panel {
+        background-color: #FAF8F5;
+        border: 1px solid rgba(44, 62, 53, 0.05);
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(44, 62, 53, 0.06);
+        font-size: 0.95rem;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+    .detail-label {
+        font-weight: 600;
+        color: #4A504D;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+        color: #1E2824;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .detail-description-value {
+        color: #5A605C;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-top: 0.4rem;
+        text-align: left;
+    }
+
+    /* Action Buttons Customization */
+    .btn-delete-secure {
+        background-color: #C48A7B !important;
+        border-color: #C48A7B !important;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        padding: 0.65rem 2rem;
+        border-radius: 50px !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-delete-secure:hover {
+            background-color: #B37666 !important;
+            border-color: #B37666 !important;
+            box-shadow: 0 6px 18px rgba(196, 138, 123, 0.2);
+            transform: translateY(-1px);
+        }
+
+    .btn-outline-cancel {
+        border: 1px solid rgba(44, 62, 53, 0.2) !important;
+        color: #5A605C !important;
+        background-color: transparent !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        padding: 0.65rem 2rem;
+        border-radius: 50px !important;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-cancel:hover {
+            background-color: #FAF8F5 !important;
+            color: #1E2824 !important;
+            border-color: rgba(44, 62, 53, 0.4) !important;
+        }
+</style>
+
+<div class="container delete-wrapper">
+    <div class="delete-card">
+
+        <!-- Header Section -->
+        <div class="text-center">
+            <span class="delete-header-span d-block mb-1">Apothecary Inventory</span>
+            <h1 class="delete-main-title">Retire Product</h1>
+        </div>
+
+        <!-- Classy Warning Alert Box -->
+        <div class="confirmation-box">
+            <i class="bi bi-exclamation-triangle"></i>
+            <span>Are you sure you want to permanently remove this formula from the catalog?</span>
+        </div>
+
+        <!-- Styled Product Metadata Display Grid -->
+        <div class="details-panel shadow-sm">
+            <div class="detail-row">
+                <span class="detail-label">Formula Name</span>
+                <span class="detail-value">@Model.Name</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Retail Price</span>
+                <span class="detail-value" style="font-weight: 600; color: #2C3E35;">
+                    <i class="bi bi-currency-rupee small"></i>@Model.Price
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Category Group</span>
+                <span class="detail-value">@Model.Category</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Archived Description</span>
+                <p class="detail-description-value">@Model.Description</p>
+            </div>
+        </div>
+
+        <!-- Controller Form Block Actions -->
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="d-flex gap-3 justify-content-center flex-wrap-reverse">
+                <a href="/Products/Index" class="btn btn-outline-cancel">
+                    Cancel, Keep Product
+                </a>
+
+                <button type="submit" class="btn btn-delete-secure">
+                    Confirm Deletion <i class="bi bi-trash3 ms-1 small"></i>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
